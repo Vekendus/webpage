@@ -34,19 +34,26 @@ function Minä(){
           ))}
         </section>
         <div className="about-page-images">
+          {aboutPhotos.length > 0 && (
+            <div className="about-photo-heading">
+              <p className="eyebrow">
+                {pageContent?.about?.photos_eyebrow ?? "HILTUNEN PHOTOGRAPHY"}
+              </p>
+              <h2 id="about-photos-heading">
+                {pageContent?.about?.photos_heading ?? "Kuvia minusta"}
+              </h2>
+            </div>
+          )}
           {about?.image && (
             <div className="about-image-wrap">
               <img src={about.image} alt={about.image_alt} />
             </div>
           )}
           {aboutPhotos.length > 0 && (
-            <section className="about-photo-section">
-              <div className="about-photo-heading">
-                <p className="eyebrow">
-                  {pageContent?.about?.photos_eyebrow ?? "HILTUNEN PHOTOGRAPHY"}
-                </p>
-                <h2>{pageContent?.about?.photos_heading ?? "Kuvia minusta"}</h2>
-              </div>
+            <section
+              className="about-photo-section"
+              aria-labelledby="about-photos-heading"
+            >
               <div className="about-photo-gallery">
                 {aboutPhotos.map((photo) => (
                   <figure className="about-photo-card" key={photo.id}>

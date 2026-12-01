@@ -716,6 +716,10 @@
   margin-top: 0;
 }
 
+.about-page-images > .about-photo-heading {
+  margin-bottom: 0;
+}
+
 .about-page .about-photo-gallery {
   grid-template-columns: 1fr;
 }
