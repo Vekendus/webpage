@@ -117,6 +117,25 @@ class PublicContentApiTests(TestCase):
             "/media/portfolio/wedding.jpg",
         )
 
+    def test_portfolio_photo_can_be_published_without_title(self):
+        chapter = GalleryChapter.objects.create(title="Perhekuvat")
+        PortfolioPhoto.objects.create(
+            chapter=chapter,
+            image="portfolio/family.jpg",
+        )
+
+        response = self.client.get("/api/portfolio/")
+
+        self.assertEqual(response.status_code, 200)
+        photos = [
+            photo
+            for chapter in response.json()
+            for photo in chapter["photos"]
+            if photo["image"] == "/media/portfolio/family.jpg"
+        ]
+        self.assertEqual(len(photos), 1)
+        self.assertEqual(photos[0]["title"], "")
+
     def test_about_api_returns_admin_managed_content(self):
         content = AboutContent.objects.get()
         content.heading = "Päivitetty otsikko"
@@ -200,8 +219,13 @@ class PublicContentApiTests(TestCase):
                     is_published=False,
                 ).values_list("label", flat=True)
             ),
-            ["Website", "Facebook", "TikTok", "WhatsApp", "Pinterest"],
+            ["Website", "Facebook", "WhatsApp", "Pinterest"],
         )
+        self.assertEqual(
+            ContactLink.objects.get(label="TikTok").url,
+            "https://www.tiktok.com/@hiltunenphotograp?_r=1&_t=ZN-9BaolWc5Z2M",
+        )
+        self.assertTrue(ContactLink.objects.get(label="TikTok").is_published)
         self.assertEqual(
             ContactLink.objects.get(label="WhatsApp").destination_type,
             ContactLink.DestinationType.WHATSAPP,

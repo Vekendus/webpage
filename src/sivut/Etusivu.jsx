@@ -2,10 +2,6 @@ import "../App.css";
 import { useEffect, useState } from "react";
 import { fetchJson } from "../api.js";
 
-function ArrowIcon() {
-  return <span aria-hidden="true">↗</span>;
-}
-
 function App() {
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const [previousHeroSlide, setPreviousHeroSlide] = useState(null);
@@ -117,7 +113,7 @@ function App() {
                 "Minulle tärkeintä on, että tunnet olosi nähdyksi — ja saat kuvia, joissa tunnistat itsesi."}
             </p>
             <a className="about-more-link" href="/minusta">
-              Lisää minusta <ArrowIcon />
+              Lisää minusta
             </a>
           </div>
         </section>
@@ -135,7 +131,6 @@ function App() {
                 <span className="service-title">{service.title}</span>
                 <span className="service-detail">{service.description}</span>
                 <span className="service-price">{service.price}</span>
-                <ArrowIcon />
               </a>
             ))}
           </div>
@@ -150,7 +145,7 @@ function App() {
           </h2>
 
           <a className="button button-dark" href="/yhteystiedot">
-            Ota yhteyttä <ArrowIcon />
+            Ota yhteyttä
           </a>
         </section>
       </main>
@@ -161,7 +156,7 @@ function App() {
           <span className="wordmark-subtitle">PHOTOGRAPHY</span>
         </a>
         <a className="footer-back-to-top" href="#alku">
-          Takaisin alkuun ↑
+          Takaisin alkuun
         </a>
         <span className="copyright">
           © {new Date().getFullYear()} Hiltunen Photography

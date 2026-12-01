@@ -40,7 +40,8 @@ hallintanäkymät** to see the full list of editable content types.
   published photo is used as the cover. Visitors can open a chapter card to
   view and scroll through its photos. Change a chapter's **Display order** in
   the list to move it. Open a chapter in Admin to add, edit, publish, reorder,
-  or delete its photos.
+  or delete its photos. Photo titles are optional; leave the title empty to
+  publish an image without a headline.
 - **Portfolio-kuvat**: photos can also be managed from this separate list.
   Only published photos in published chapters appear on the Portfolio page;
   these photos do not appear on the homepage.

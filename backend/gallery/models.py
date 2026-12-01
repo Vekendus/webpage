@@ -29,7 +29,13 @@ class PortfolioPhoto(models.Model):
         related_name="photos",
         verbose_name="portfolio-luku",
     )
-    title = models.CharField("otsikko", max_length=150)
+    title = models.CharField(
+        "otsikko (valinnainen)",
+        max_length=150,
+        blank=True,
+        default="",
+        help_text="Jätä tyhjäksi, jos haluat julkaista kuvan ilman otsikkoa.",
+    )
     image = models.ImageField("kuva", upload_to="portfolio/")
     description = models.TextField("kuvausteksti", blank=True)
     is_published = models.BooleanField("julkaistu", default=True)

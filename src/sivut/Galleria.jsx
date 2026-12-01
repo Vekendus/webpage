@@ -29,6 +29,22 @@ function Galleria() {
       <div className="section-lead">
         <p className="eyebrow">{galleryContent?.eyebrow ?? "GALLERIA"}</p>
         <h2>{galleryContent?.heading ?? "Valokuvia, joissa on tunnetta."}</h2>
+        <div className="gallery-notice">
+          <p>
+            Lisää töitäni löydät Instagramista{" "}
+            <a
+              href="https://www.instagram.com/hiltunenphotography/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @Hiltunenphotography
+            </a>
+          </p>
+          <p>
+            Mikäli katsot sivustoa puhelimella, kuvat näkyvät parhaiten
+            vaakatasossa.
+          </p>
+        </div>
       </div>
 
       {selectedChapterId !== null ? (
@@ -49,10 +65,12 @@ function Galleria() {
                   {selectedChapter.photos.map((photo) => (
                     <article className="gallery-card" key={photo.id}>
                       <img src={photo.image} alt={photo.title} loading="lazy" />
-                      <div className="gallery-card-copy">
-                        <p>{photo.description || "PORTFOLIO"}</p>
-                        <h3>{photo.title}</h3>
-                      </div>
+                      {(photo.description || photo.title) && (
+                        <div className="gallery-card-copy">
+                          {photo.description && <p>{photo.description}</p>}
+                          {photo.title && <h3>{photo.title}</h3>}
+                        </div>
+                      )}
                     </article>
                   ))}
                 </div>
