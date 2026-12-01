@@ -695,9 +695,9 @@
 
 .about-page.has-images {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: start;
-  gap: 8%;
+  gap: clamp(36px, 5vw, 72px);
 }
 
 .about-page-images {
@@ -721,8 +721,18 @@
 }
 
 .about-page .about-copy {
-  max-width: none;
+  max-width: 62ch;
   padding: 40px 0;
+}
+
+.about-page .about-copy > p:not(.eyebrow) {
+  margin-bottom: 24px;
+  font-size: clamp(18px, 1.25vw, 20px);
+  line-height: 1.85;
+}
+
+.about-page .about-copy > p:not(.eyebrow):last-child {
+  margin-bottom: 0;
 }
 
 .about-page .about-copy h1 {

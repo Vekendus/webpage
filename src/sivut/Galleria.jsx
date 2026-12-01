@@ -31,7 +31,7 @@ function Galleria() {
         <h2>{galleryContent?.heading ?? "Valokuvia, joissa on tunnetta."}</h2>
         <div className="gallery-notice">
           <p>
-            Katso lisää töitäni Instagramissa:{" "}
+            Lisää töitäni löydät Instagramista{" "}
             <a
               href="https://www.instagram.com/hiltunenphotography/"
               target="_blank"
@@ -41,7 +41,8 @@ function Galleria() {
             </a>
           </p>
           <p>
-            Käännä puhelin vaakatasoon, niin kuvat näkyvät parhaiten.
+            Mikäli katsot sivustoa puhelimella, kuvat näkyvät parhaiten
+            vaakatasossa.
           </p>
         </div>
       </div>
