@@ -22,6 +22,13 @@ function App() {
   }, []);
 
   const heroPhotos = slideshowPhotos;
+  const aboutIntro =
+    about?.short_text ||
+    "Minulle tärkeintä on, että tunnet olosi nähdyksi — ja saat kuvia, joissa tunnistat itsesi.";
+  const aboutIntroParagraphs = aboutIntro
+    .split(/\n\s*\n/)
+    .filter(Boolean);
+
   useEffect(() => {
     if (heroPhotos.length < 2) return;
 
@@ -108,10 +115,9 @@ function App() {
           <div className="about-copy">
             <p className="eyebrow">KUKA KAMERAN TAKANA?</p>
             <h2>{about?.heading || "Hei, ihana tutustua."}</h2>
-            <p>
-              {about?.short_text ||
-                "Minulle tärkeintä on, että tunnet olosi nähdyksi — ja saat kuvia, joissa tunnistat itsesi."}
-            </p>
+            {aboutIntroParagraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
             <a className="about-more-link" href="/minusta">
               Lisää minusta
             </a>

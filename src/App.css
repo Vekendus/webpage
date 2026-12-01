@@ -490,11 +490,11 @@
 
 .about-copy {
   display: flex;
-  max-width: 520px;
+  max-width: 720px;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 85px 13% 85px 15%;
+  padding: 85px clamp(36px, 6vw, 80px);
 }
 
 .about-copy .eyebrow {
@@ -512,10 +512,15 @@
 }
 
 .about-copy > p:not(.eyebrow) {
-  margin: 0 0 14px;
+  max-width: 62ch;
+  margin: 0 0 22px;
   color: #686a61;
-  font-size: 20px;
-  line-height: 2;
+  font-size: clamp(18px, 1.25vw, 20px);
+  line-height: 1.85;
+}
+
+.about-copy > p:not(.eyebrow):last-of-type {
+  margin-bottom: 0;
 }
 
 .about-more-link {
