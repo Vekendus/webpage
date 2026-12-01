@@ -143,7 +143,6 @@ function App() {
         </section>
 
         <section className="contact" id="yhteys">
-          <p className="eyebrow">ALOITETAANKO JOTAIN IHANAA?</p>
           <h2>
             Miltä sinun tarinasi
             <br />
