@@ -1113,7 +1113,22 @@
   }
 
   .about-copy {
-    padding: 75px 9%;
+    padding: 52px 24px;
+  }
+
+  .about-copy .eyebrow {
+    margin-bottom: 18px;
+  }
+
+  .about-copy h2 {
+    margin-bottom: 18px;
+    font-size: clamp(38px, 9.5vw, 48px);
+    line-height: 1.05;
+  }
+
+  .about-copy > p:not(.eyebrow) {
+    margin-bottom: 18px;
+    line-height: 1.7;
   }
 
   .services {
