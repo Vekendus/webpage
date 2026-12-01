@@ -145,9 +145,9 @@ function App() {
         <section className="contact" id="yhteys">
           <p className="eyebrow">ALOITETAANKO JOTAIN IHANAA?</p>
           <h2>
-            Sinun tarinasi
+            Miltä sinun tarinasi
             <br />
-            <em>ansaitsee tulla nähdyksi.</em>
+            <em>näyttää?</em>
           </h2>
 
           <a className="button button-dark" href="/yhteystiedot">
