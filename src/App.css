@@ -600,6 +600,7 @@
 }
 
 .contact h2 {
+  margin-bottom: 30px;
   font-size: clamp(42px, 6vw, 74px);
   line-height: 1.13;
 }
