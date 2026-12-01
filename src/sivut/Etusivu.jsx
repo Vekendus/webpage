@@ -110,7 +110,6 @@ function App() {
               alt={about?.image_alt || "Valokuvaaja luonnonvalossa"}
               loading="lazy"
             />
-            <span className="image-stamp">LUONNOLLISESTI SINUN</span>
           </div>
           <div className="about-copy">
             <p className="eyebrow">KUKA KAMERAN TAKANA?</p>
